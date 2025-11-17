@@ -22,17 +22,44 @@ ul{
     
 }
 .barnav{
+    cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-right: 100px;
     
 }
+.barnav ul li::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right , white ,  orange );
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s;
+}
+.barnav ul li:hover::after{
+    transform: scaleX(1);
+    transform-origin: left;
+    
+}
+
 .bar{
     text-decoration: none;
     color: white;
     position: relative;
+    font-weight: bold;
+    font-size: 15px;
 }
+/* .bar:hover{
+
+    border-bottom: 2px solid white;
+    transition: ease-out 0.5s;
+} */
+
 .content{
     display: flex;
     align-items: center;
@@ -53,6 +80,9 @@ p{
 }
 .text-2nd{
     font-size: 17px;
+}
+.siècle{
+    font-weight: bold;
 }
 
 .carousel-section{
@@ -151,7 +181,7 @@ p{
     color: white;
     border: white  2px solid;
     background-color: orange;
-    transition: ease  0.5s;
+    transition:   ease-in-out 0.5s;
 }
 .change{
     position: relative;
@@ -398,12 +428,15 @@ p{
     }
     
     .text{
+        position: absolute;
+        left: 100px;
         margin-left: 15px;
         margin-right: 15px;
         margin-top: 30px;
     }
     
     .text-first{
+        
         font-size: 24px;
     }
     
@@ -412,7 +445,7 @@ p{
     }
     
     .commander{
-        margin-left: 15px;
+        margin-left: 100px;
         width: 130px;
         font-size: 12px;
     }
@@ -439,6 +472,7 @@ p{
     
     .button-controls{
         gap: 15px;
+        
     }
     
     .change, .changes{
