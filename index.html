@@ -12,15 +12,20 @@
 </head>
 <body>
     <header>
-        <div class="barnav">
-            <img src="logo fanta.png" alt="logo-fanta" class="logo">
-            <ul>
-                <li class="bar">ACCUEIL</li>
-                <li class="bar">MENU</li>
-                <li class="bar">A PROPOS</li>
-                <li class="bar">CONTACT</li>
+        <nav class="barnav">
+            <a href="#" class="logo-link"><img src="logo fanta.png" alt="logo-fanta" class="logo"></a>
+            <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+            <ul id="nav-menu" class="nav-menu">
+                <li class="bar"><a href="#">ACCUEIL</a></li>
+                <li class="bar"><a href="#">MENU</a></li>
+                <li class="bar"><a href="#">A PROPOS</a></li>
+                <li class="bar"><a href="#">CONTACT</a></li>
             </ul>
-        </div>
+        </nav>
     </header>
     <div class="text">
         <p class="text-first"> La Boisson <br>

@@ -34,3 +34,33 @@ changeLeftBtn.addEventListener('click', () => {
 
 // Initialiser avec la première boisson
 displayDrink();
+
+// Burger menu toggle
+const burger = document.querySelector('.burger');
+const navMenu = document.getElementById('nav-menu');
+if (burger && navMenu) {
+    burger.addEventListener('click', () => {
+        const expanded = burger.getAttribute('aria-expanded') === 'true';
+        burger.setAttribute('aria-expanded', String(!expanded));
+        burger.classList.toggle('open');
+        navMenu.classList.toggle('active');
+    });
+
+    // Close menu when a link is clicked
+    navMenu.addEventListener('click', (e) => {
+        if (e.target.tagName === 'A') {
+            burger.setAttribute('aria-expanded', 'false');
+            burger.classList.remove('open');
+            navMenu.classList.remove('active');
+        }
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+            burger.setAttribute('aria-expanded', 'false');
+            burger.classList.remove('open');
+            navMenu.classList.remove('active');
+        }
+    });
+}

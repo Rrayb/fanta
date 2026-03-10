@@ -13,6 +13,11 @@ body{
     margin-left: 50px;
     cursor: pointer;
 }
+
+.logo-link{
+    display: flex;
+    align-items: center;
+}
 ul{
     display: flex;
     align-items: center;
@@ -29,6 +34,47 @@ ul{
     margin-right: 100px;
     
 }
+
+/* Ensure nav sits to the right on wider screens */
+.barnav .nav-menu{
+    margin-left: auto;
+}
+
+/* Burger button */
+.burger{
+    display: none;
+    background: transparent;
+    border: none;
+    gap: 6px;
+    padding: 10px;
+    cursor: pointer;
+}
+.burger-line{
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Navigation menu */
+.nav-menu{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+.nav-menu li a{
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.burger.open .burger-line:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+.burger.open .burger-line:nth-child(2){ opacity: 0; }
+.burger.open .burger-line:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
 .barnav ul li::after{
     content: '';
     position: absolute;
@@ -237,247 +283,42 @@ p{
 
 /* ============ RESPONSIVE DESIGN ============ */
 
-/* Desktop (1024px et plus) */
-@media (min-width: 1024px) {
-    .carousel-section{
-        position: absolute;
-        left: 900px;
-        top: 10px;
-        width: auto;
-    }
-    
-    .text{
-        margin-left: 260px;
-        margin-top: 100px;
-    }
-    
-    .commander{
-        margin-left: 260px;
-    }
-}
-
-/* Tablette (768px à 1023px) */
-@media (max-width: 1023px) and (min-width: 768px) {
+/* Mobile styles */
+@media (max-width: 768px) {
     .barnav{
-        margin-right: 30px;
-    }
-    
-    .logo{
-        width: 80px;
-        margin-left: 20px;
-    }
-    
-    .bar{
-        font-size: 14px;
-    }
-    
-    ul{
-        gap: 15px;
-    }
-    
-    .text{
-        margin-left: 40px;
-        margin-top: 60px;
-    }
-    
-    .text-first{
-        font-size: 32px;
-        margin-top: 30px;
-    }
-    
-    .text-2nd{
-        font-size: 14px;
-    }
-    
-    .commander{
-        margin-left: 40px;
-    }
-    
-    .carousel-section{
-        position: relative;
-        left: auto;
-        top: auto;
-        margin-top: 40px;
-    }
-    
-    .carousel-wrapper{
-        width: 280px;
-        height: 280px;
-    }
-    
-    .carousel-display img{
-        max-width: 260px;
-        max-height: 270px;
-    }
-    
-    .change, .changes{
-        width: 35px;
-        height: 35px;
-        font-size: 18px;
-    }
-}
-
-/* Mobile (jusqu'à 767px) */
-@media (max-width: 767px) {
-    body{
-        overflow-x: hidden;
-    }
-    
-    header{
-        padding: 10px 0;
-    }
-    
-    .barnav{
-        flex-direction: column;
-        gap: 10px;
+        padding: 12px 20px;
         margin-right: 0;
-        padding: 10px;
+        align-items: center;
     }
-    
     .logo{
-        width: 60px;
         margin-left: 0;
+        width: 100px;
     }
-    
-    ul{
-        flex-direction: column;
-        gap: 8px;
-        text-align: center;
-        padding: 0;
-    }
-    
-    .bar{
-        font-size: 12px;
-    }
-    
-    .text{
-        margin-left: 20px;
-        margin-right: 20px;
-        margin-top: 40px;
-    }
-    
-    .text-first{
-        font-size: 28px;
-        margin-top: 20px;
-    }
-    
-    .text-2nd{
-        font-size: 13px;
-        line-height: 1.5;
-    }
-    
-    .commander{
-        margin-left: 20px;
-        width: 150px;
-        font-size: 13px;
-        padding: 6px 6px;
-    }
-    
-    .social-media{
+    .nav-menu{
         display: none;
-    }
-    
-    .carousel-section{
-        position: relative;
-        left: auto;
-        top: auto;
-        margin-top: 30px;
-        padding: 20px;
-    }
-    
-    .Boisson{
-        position: relative;
-        bottom: auto;
-        margin-bottom: 20px;
-        font-size: 22px;
-    }
-    
-    .carousel-wrapper{
-        width: 260px;
-        height: 260px;
-    }
-    
-    .carousel-display img{
-        max-width: 220px;
-        max-height: 250px;
-    }
-    
-    .button-controls{
-        gap: 20px;
-    }
-    
-    .change, .changes{
-        width: 35px;
-        height: 35px;
-        font-size: 16px;
-    }
-}
-
-/* Très petit mobile (moins de 480px) */
-@media (max-width: 480px) {
-    .barnav{
-        padding: 8px;
-    }
-    
-    .logo{
-        width: 50px;
-    }
-    
-    .bar{
-        font-size: 10px;
-    }
-    
-    .text{
         position: absolute;
-        left: 100px;
-        margin-left: 15px;
-        margin-right: 15px;
-        margin-top: 30px;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        text-align: center;
+        background-color: orange;
+        padding: 12px 0;
+        gap: 0;
     }
-    
-    .text-first{
-        
-        font-size: 24px;
+    .nav-menu{
+        z-index: 999;
     }
-    
-    .text-2nd{
-        font-size: 12px;
+    .nav-menu li{
+        padding: 14px 0;
+        border-top: 1px solid rgba(255,255,255,0.06);
     }
-    
-    .commander{
-        margin-left: 100px;
-        width: 130px;
-        font-size: 12px;
+    .nav-menu.active{
+        display: flex;
     }
-    
-    .carousel-section{
-        margin-top: 20px;
-        padding: 15px;
-    }
-    
-    .Boisson{
-        font-size: 20px;
-        margin-bottom: 15px;
-    }
-    
-    .carousel-wrapper{
-        width: 220px;
-        height: 220px;
-    }
-    
-    .carousel-display img{
-        max-width: 190px;
-        max-height: 210px;
-    }
-    
-    .button-controls{
-        gap: 15px;
-        
-    }
-    
-    .change, .changes{
-        width: 30px;
-        height: 30px;
-        font-size: 14px;
+    .burger{
+        display: flex;
+        align-items: center;
+        margin-left: auto; /* push burger to far right */
     }
 }
